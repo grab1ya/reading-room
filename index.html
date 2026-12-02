@@ -2,115 +2,150 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#172033">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111a27">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Reading Room">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <title>Reading Room</title>
 <style>
-:root{color-scheme:dark;--bg:#101827;--panel:#172338;--panel2:#1d2b42;--line:#2c3b53;--muted:#91a1bb;--text:#f2f5fb;--accent:#a9c7ff;--accent2:#d5e3ff;--danger:#ff9eaa}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#172338 0,#101827 270px);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
-.app{max-width:760px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{font-size:13px;letter-spacing:2.4px;font-weight:800;color:var(--accent)}.subbrand{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:1px}
-.iconbtn,.primary,.secondary,.tab{border:0;border-radius:13px;padding:11px 14px}.iconbtn{background:var(--panel2);color:var(--accent);font-size:20px;width:43px;height:43px}
-h1{font-size:30px;letter-spacing:-1px;margin:0 0 5px} .muted{color:var(--muted)}.hero{margin:10px 0 22px}.hero p{margin:0;color:var(--muted);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 24px}.stat{background:rgba(29,43,66,.85);border:1px solid var(--line);border-radius:16px;padding:14px}.stat strong{display:block;font-size:23px;letter-spacing:-.7px}.stat span{font-size:11px;color:var(--muted)}
-.tabs{display:flex;gap:7px;background:#111d2e;padding:5px;border-radius:14px;margin-bottom:16px}.tab{flex:1;background:transparent;color:var(--muted);padding:10px 6px;font-size:12px}.tab.active{background:#2a3c58;color:var(--text);font-weight:700}
-.toolbar{display:flex;gap:9px;margin-bottom:14px}.search{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px;color:var(--text);outline:none}.primary{background:var(--accent);color:#142033;font-weight:800}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.booklist{display:grid;gap:10px}.book{display:grid;grid-template-columns:58px 1fr auto;gap:13px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:12px}
-.cover{height:78px;border-radius:9px;background:linear-gradient(145deg,#425b7d,#23354e);display:flex;align-items:center;justify-content:center;color:#dce8ff;font-size:22px;font-weight:800;overflow:hidden;text-align:center;padding:4px}.cover img{width:100%;height:100%;object-fit:cover}
-.book h3{margin:0 0 4px;font-size:15px}.book .author{font-size:12px;color:var(--muted);margin-bottom:8px}.progressline{height:5px;background:#34445c;border-radius:8px;overflow:hidden;margin:7px 0 5px}.progressline i{display:block;height:100%;background:var(--accent);border-radius:8px}.tiny{font-size:11px;color:var(--muted)}.rating{font-size:12px;color:#f5d58b;white-space:nowrap}.empty{text-align:center;padding:36px 15px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);line-height:1.6}
-.sectiontitle{font-size:17px;margin:20px 0 12px}.hidden{display:none!important}
-.modalback{position:fixed;inset:0;background:#050a12bb;display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal{width:100%;max-width:600px;max-height:92vh;overflow:auto;background:#18263b;border:1px solid var(--line);border-radius:22px;padding:20px 17px calc(20px + env(safe-area-inset-bottom));box-shadow:0 20px 70px #0008}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal h2{font-size:20px;margin:0}.close{background:transparent;border:0;color:var(--muted);font-size:25px}
-label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}.field{width:100%;background:#101b2b;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);outline:none}.field:focus,.search:focus{border-color:#789bd0}textarea.field{min-height:85px;resize:vertical}.rowfields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:9px;margin-top:18px}.actions button{flex:1}.detailtop{display:flex;gap:15px;align-items:center;margin-bottom:14px}.detailtop .cover{width:76px;height:106px;flex-shrink:0}.detailtop h2{margin:0 0 5px;font-size:20px}.detailtop p{margin:0;color:var(--muted);font-size:13px}
-.pagecontrol{display:flex;gap:8px;align-items:center}.pagecontrol input{min-width:0;flex:1}.notice{font-size:11px;color:var(--muted);text-align:center;margin-top:18px}
-@media(min-width:600px){.app{padding-top:36px}.modalback{align-items:center}.book{grid-template-columns:64px 1fr auto}.cover{height:88px}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#111a27;--surface:#182434;--surface2:#202e40;--line:#304052;--ink:#f2eee6;--muted:#a3adba;--gold:#d8b77a;--gold2:#f0d7a6;--red:#e5a0a0;--shadow:0 18px 50px #050b1280}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -5%,#344154 0,transparent 36%),var(--bg);color:var(--ink);font:14px 'DM Sans',-apple-system,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.app{max-width:980px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 20px calc(90px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16;padding-bottom:17px}
+.brand{font-size:11px;letter-spacing:3.2px;font-weight:700;color:var(--gold)}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:5px;font-weight:500}
+.header-actions{display:flex;gap:8px}.circle{width:39px;height:39px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--gold2);font-size:19px}
+.hero{padding:30px 0 20px}.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--gold);text-transform:uppercase}.hero h1{font:600 clamp(32px,7vw,52px)/1.05 'Playfair Display',Georgia,serif;letter-spacing:-.7px;margin:9px 0 8px}.hero p{color:var(--muted);margin:0;line-height:1.6;max-width:520px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 26px}.stat{border-top:1px solid var(--line);padding:13px 3px}.stat strong{display:block;font:600 26px 'Playfair Display',Georgia,serif;color:var(--gold2)}.stat span{font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.nav{display:flex;gap:7px;overflow:auto;border-bottom:1px solid var(--line);margin:0 -2px 22px;padding-bottom:11px;scrollbar-width:none}.nav button{white-space:nowrap;background:none;border:0;color:var(--muted);padding:9px 12px;font-size:12px;letter-spacing:.3px;border-radius:30px}.nav button.active{background:#d8b77a1c;color:var(--gold2);border:1px solid #d8b77a55}
+.view{display:none}.view.active{display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:23px 0 15px}.section-head h2{font:600 25px 'Playfair Display',Georgia,serif;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.textbtn{background:none;border:0;color:var(--gold2);font-size:12px}
+.feature{background:linear-gradient(115deg,#27374a,#1b2939 68%,#263344);border:1px solid #526071;border-radius:18px;padding:20px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;overflow:hidden}.feature h3{font:600 24px 'Playfair Display',Georgia,serif;margin:7px 0}.feature p{color:#bac2ca;line-height:1.5;font-size:12px;margin:0}.feature .cover{width:85px;height:124px;transform:rotate(3deg);box-shadow:var(--shadow)}
+.cover{width:100%;aspect-ratio:2/3;object-fit:cover;background:linear-gradient(145deg,#59697a,#28394b);border-radius:5px;display:flex;align-items:center;justify-content:center;color:#e8d5b0;font:600 24px 'Playfair Display',Georgia,serif;text-align:center;padding:8px;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}
+.grid-books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}.booktile{min-width:0;cursor:pointer}.booktile .cover{margin-bottom:9px;box-shadow:0 9px 20px #0004}.booktile h3{font:500 13px/1.35 'DM Sans',sans-serif;margin:0 0 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.booktile p{font-size:11px;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.booktile .meta{font-size:10px;color:var(--gold);margin-top:5px}
+.list{display:grid;gap:9px}.bookrow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px;background:#ffffff06;border:1px solid #ffffff12;border-radius:13px;cursor:pointer}.bookrow .cover{width:48px;height:70px}.bookrow h3{font-size:13px;margin:0 0 4px}.bookrow p{font-size:11px;color:var(--muted);margin:0 0 7px}.progress{height:3px;background:#ffffff20;border-radius:4px;overflow:hidden}.progress i{display:block;height:100%;background:var(--gold)}.smallmuted{font-size:10px;color:var(--muted);margin-top:5px}.rating{color:var(--gold2);font-size:11px;white-space:nowrap}
+.searchbar{display:flex;gap:8px;margin:14px 0}.field{width:100%;background:#0e1722;border:1px solid var(--line);border-radius:11px;padding:12px 13px;color:var(--ink);outline:none}.field::placeholder{color:#778495}.searchbar .field{flex:1;min-width:0}.btn{border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);padding:11px 14px;font-size:12px}.btn.gold{background:var(--gold);border-color:var(--gold);color:#18202a;font-weight:700}.btn.ghost{background:transparent}.filters{display:flex;gap:7px;overflow:auto;margin:8px 0 18px}.chip{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--muted);padding:7px 11px;border-radius:20px;font-size:11px}.chip.active{border-color:var(--gold);color:var(--gold2);background:#d8b77a14}
+.empty{padding:28px 18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;line-height:1.6;font-size:12px}
+.profilebox{background:#ffffff06;border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0}.profilebox h3{font:600 18px 'Playfair Display',Georgia,serif;margin:0 0 7px}.profilebox p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 12px}.taggroup{display:flex;flex-wrap:wrap;gap:7px}.tag{border:1px solid var(--line);border-radius:20px;padding:8px 11px;color:var(--muted);background:transparent;font-size:11px}.tag.selected{color:#17202b;background:var(--gold);border-color:var(--gold)}
+.modalback{position:fixed;inset:0;background:#050a10cc;display:flex;align-items:flex-end;justify-content:center;padding:10px;z-index:10}.modal{width:100%;max-width:590px;max-height:92vh;overflow:auto;background:#1a2737;border:1px solid #526071;border-radius:20px;padding:19px 17px calc(20px + env(safe-area-inset-bottom));box-shadow:var(--shadow)}.modalhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.modal h2{font:600 23px 'Playfair Display',Georgia,serif;margin:0}.close{background:none;border:0;color:var(--muted);font-size:24px}.modal label{display:block;color:var(--muted);font-size:11px;margin:13px 0 6px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.modal textarea{min-height:76px;resize:vertical}.modal-actions{display:flex;gap:8px;margin-top:16px}.modal-actions button{flex:1}.detailcover{width:100px;height:148px;flex-shrink:0}.detailhead{display:flex;gap:16px;align-items:center;margin-bottom:16px}.detailhead h2{font-size:22px;margin:0 0 5px}.detailhead p{font-size:12px;color:var(--muted);margin:0 0 7px}.notice{font-size:10px;color:#778495;text-align:center;margin:25px 0 0}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#111a27ed;backdrop-filter:blur(16px);border-top:1px solid #ffffff18;padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:6px;z-index:4}.bottomnav button{border:0;background:none;color:var(--muted);font-size:10px;min-width:62px;padding:5px}.bottomnav button span{display:block;font-size:18px;margin-bottom:3px}.bottomnav button.active{color:var(--gold2)}
+@media(min-width:650px){.app{padding-left:34px;padding-right:34px}.grid-books{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 18px}.bottomnav{display:none}.nav{display:flex}.modalback{align-items:center}.feature{padding:26px}.feature .cover{width:105px;height:153px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div><div class="brand">READING ROOM</div><div class="subbrand">YOUR PERSONAL LIBRARY</div></div><button class="iconbtn" id="addTop" aria-label="Добавить книгу">＋</button></header>
-<section class="hero"><h1>Твоя библиотека.</h1><p>Книги, страницы и впечатления — в одном месте.</p></section>
-<section class="stats">
- <div class="stat"><strong id="statPages">0</strong><span>страниц прочитано</span></div>
- <div class="stat"><strong id="statDone">0</strong><span>прочитано книг</span></div>
- <div class="stat"><strong id="statReading">0</strong><span>читаю сейчас</span></div>
+<header><div class="brand">READING ROOM<small>THE ART OF READING</small></div><div class="header-actions"><button class="circle" id="profileQuick" title="Профиль">◎</button><button class="circle" id="addQuick" title="Добавить книгу">＋</button></div></header>
+<section class="hero"><div class="eyebrow">YOUR PRIVATE LIBRARY</div><h1>Истории, которые<br>остаются с тобой.</h1><p>Твоя коллекция книг, заметки и следующие литературные открытия.</p></section>
+<section class="stats"><div class="stat"><strong id="sPages">0</strong><span>страниц прочитано</span></div><div class="stat"><strong id="sDone">0</strong><span>книг завершено</span></div><div class="stat"><strong id="sReading">0</strong><span>сейчас читаю</span></div></section>
+<nav class="nav" id="topNav"><button class="active" data-view="home">Обзор</button><button data-view="library">Библиотека</button><button data-view="discover">Найти книги</button><button data-view="recommend">Для тебя</button><button data-view="profile">Мой вкус</button></nav>
+<section class="view active" id="home">
+<div id="continueArea"></div>
+<div class="section-head"><div><h2>Недавно добавленные</h2><p>Твоя коллекция в одном месте</p></div><button class="textbtn" data-goto="library">Вся библиотека ↗</button></div><div class="grid-books" id="recentGrid"></div>
+<div class="section-head"><div><h2>Подобрано для тебя</h2><p>На основе твоих предпочтений</p></div><button class="textbtn" data-goto="recommend">Все рекомендации ↗</button></div><div class="grid-books" id="homeRecs"></div>
 </section>
-<nav class="tabs">
- <button class="tab active" data-tab="all">Все</button><button class="tab" data-tab="reading">Читаю</button><button class="tab" data-tab="planned">В планах</button><button class="tab" data-tab="done">Прочитано</button>
-</nav>
-<div class="toolbar"><input class="search" id="search" placeholder="Поиск по названию или автору"><button class="primary" id="addBtn">＋ Книга</button></div>
-<div class="booklist" id="bookList"></div>
-<div class="notice">Данные сохраняются в этом браузере на устройстве.</div>
+<section class="view" id="library">
+<div class="section-head"><div><h2>Библиотека</h2><p id="libraryCount">Все твои книги</p></div><button class="btn gold" id="addLibrary">＋ Добавить</button></div>
+<div class="searchbar"><input class="field" id="librarySearch" placeholder="Название, автор, жанр…"><select class="field" id="sortBooks" style="max-width:135px"><option value="recent">Сначала новые</option><option value="title">По названию</option><option value="rating">По оценке</option><option value="progress">По прогрессу</option></select></div>
+<div class="filters" id="statusFilters"><button class="chip active" data-status="all">Все</button><button class="chip" data-status="reading">Читаю</button><button class="chip" data-status="planned">В планах</button><button class="chip" data-status="done">Прочитано</button></div>
+<div class="list" id="libraryList"></div>
+</section>
+<section class="view" id="discover">
+<div class="section-head"><div><h2>Книжный поиск</h2><p>Ищи в каталоге Open Library</p></div></div>
+<div class="searchbar"><input class="field" id="catalogQuery" placeholder="Название книги или автор…"><button class="btn gold" id="catalogGo">Найти</button></div>
+<p class="smallmuted">Результаты из открытого каталога Open Library. Нужна интернет-связь.</p>
+<div class="grid-books" id="catalogResults"><div class="empty" style="grid-column:1/-1">Введи название книги или автора, чтобы начать поиск.</div></div>
+</section>
+<section class="view" id="recommend">
+<div class="section-head"><div><h2>Твоя следующая книга</h2><p>Подборка по твоему читательскому профилю</p></div></div>
+<div id="recommendIntro" class="profilebox"></div>
+<div class="filters" id="recFilters"><button class="chip active" data-mood="all">Все</button><button class="chip" data-mood="thought">Интеллектуальное</button><button class="chip" data-mood="dark">Мрачное</button><button class="chip" data-mood="emotional">Эмоциональное</button><button class="chip" data-mood="adventure">Приключения</button></div>
+<div class="grid-books" id="recommendGrid"></div>
+</section>
+<section class="view" id="profile">
+<div class="section-head"><div><h2>Твой читательский вкус</h2><p>Настрой предпочтения — рекомендации станут точнее</p></div></div>
+<div class="profilebox"><h3>Какие жанры тебе интересны?</h3><p>Можно выбрать несколько.</p><div class="taggroup" id="genreTags"></div></div>
+<div class="profilebox"><h3>Что тебе нравится в книгах?</h3><p>Выбери темы и особенности, которые обычно цепляют.</p><div class="taggroup" id="themeTags"></div></div>
+<div class="profilebox"><h3>Какую атмосферу предпочитаешь?</h3><div class="taggroup" id="moodTags"></div></div>
+<div class="profilebox"><h3>Язык чтения</h3><div class="taggroup" id="languageTags"></div></div>
+<div class="profilebox"><h3>Любимые авторы или книги</h3><p>Напиши несколько имён или названий через запятую. Это поможет уточнить подборку.</p><textarea class="field" id="favourites" placeholder="Например: Donna Tartt, Достоевский…"></textarea></div>
+<button class="btn gold" style="width:100%" id="saveProfile">Сохранить мои предпочтения</button>
+<div class="notice">Профиль и библиотека хранятся локально в браузере этого устройства.</div>
+</section>
+<p class="notice">READING ROOM · MADE FOR YOUR NEXT CHAPTER</p>
 </div>
-<div class="modalback hidden" id="modalBack"><div class="modal" id="modal"></div></div>
+<nav class="bottomnav" id="bottomNav"><button class="active" data-view="home"><span>⌂</span>Обзор</button><button data-view="library"><span>▤</span>Книги</button><button data-view="discover"><span>⌕</span>Поиск</button><button data-view="recommend"><span>✧</span>Тебе</button><button data-view="profile"><span>◎</span>Вкус</button></nav>
+<div class="modalback" id="modalBack" style="display:none"><div class="modal" id="modal"></div></div>
 <script>
-const KEY='reading-room-books-v1';
-let books=load(), tab='all', query='';
-function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
-function save(){localStorage.setItem(KEY,JSON.stringify(books));render()}
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function statusName(s){return ({reading:'Читаю',planned:'В планах',done:'Прочитано'})[s]||'В планах'}
-function pct(b){return b.total?Math.min(100,Math.round((b.pages/b.total)*100)):0}
-function render(){
- const pages=books.reduce((n,b)=>n+(Number(b.pages)||0),0);
- document.getElementById('statPages').textContent=pages.toLocaleString('ru-RU');
- document.getElementById('statDone').textContent=books.filter(b=>b.status==='done').length;
- document.getElementById('statReading').textContent=books.filter(b=>b.status==='reading').length;
- let shown=books.filter(b=>(tab==='all'||b.status===tab)&&(`${b.title} ${b.author}`.toLowerCase().includes(query.toLowerCase())));
- const list=document.getElementById('bookList');
- if(!shown.length){list.innerHTML=`<div class="empty">${books.length?'Ничего не найдено. Попробуй изменить запрос.':'Здесь пока пусто.<br>Добавь первую книгу в свою библиотеку.'}</div>`;return}
- list.innerHTML=shown.map(b=>`<article class="book" data-id="${b.id}">
- <div class="cover">${b.cover?`<img src="${esc(b.cover)}" alt="">`:esc((b.title||'К').slice(0,1).toUpperCase())}</div>
- <div><h3>${esc(b.title)}</h3><div class="author">${esc(b.author||'Автор не указан')} · ${statusName(b.status)}</div>
- ${b.status!=='planned'?`<div class="progressline"><i style="width:${pct(b)}%"></i></div><div class="tiny">${Number(b.pages)||0} / ${Number(b.total)||0} стр. · ${pct(b)}%</div>`:`<div class="tiny">${b.total?b.total+' страниц':''}</div>`}</div>
- <div class="rating">${b.rating?`★ ${b.rating}/10`:''}</div></article>`).join('');
- list.querySelectorAll('.book').forEach(el=>el.addEventListener('click',()=>detail(el.dataset.id)));
-}
-function openModal(content){document.getElementById('modal').innerHTML=content;document.getElementById('modalBack').classList.remove('hidden')}
-function closeModal(){document.getElementById('modalBack').classList.add('hidden')}
-document.getElementById('modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')closeModal()});
-function addBook(b=null){
- const editing=!!b;
- openModal(`<div class="modalhead"><h2>${editing?'Редактировать книгу':'Новая книга'}</h2><button class="close" id="x">×</button></div>
- <form id="bookForm">
- <label>Название *</label><input class="field" name="title" required maxlength="100" value="${esc(b?.title||'')}" placeholder="Например, The Secret History">
- <label>Автор</label><input class="field" name="author" maxlength="80" value="${esc(b?.author||'')}" placeholder="Имя автора">
- <div class="rowfields"><div><label>Всего страниц</label><input class="field" name="total" type="number" min="1" value="${b?.total||''}" placeholder="350"></div><div><label>Прочитано страниц</label><input class="field" name="pages" type="number" min="0" value="${b?.pages||0}" placeholder="0"></div></div>
- <label>Статус</label><select class="field" name="status"><option value="planned" ${b?.status==='planned'?'selected':''}>В планах</option><option value="reading" ${b?.status==='reading'?'selected':''}>Читаю</option><option value="done" ${b?.status==='done'?'selected':''}>Прочитано</option></select>
- <label>Ссылка на обложку (необязательно)</label><input class="field" name="cover" type="url" value="${esc(b?.cover||'')}" placeholder="https://...">
- <div class="actions"><button class="primary" type="submit">${editing?'Сохранить':'Добавить книгу'}</button></div></form>`);
- document.getElementById('x').onclick=closeModal;
- document.getElementById('bookForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);let total=Number(f.get('total'))||0,pages=Number(f.get('pages'))||0;if(total)pages=Math.min(pages,total);
- const item={id:b?.id||crypto.randomUUID(),title:f.get('title').trim(),author:f.get('author').trim(),total,pages,status:f.get('status'),cover:f.get('cover').trim(),rating:b?.rating||'',review:b?.review||'',notes:b?.notes||''};
- if(item.total&&item.pages>=item.total&&item.status==='reading')item.status='done';
- if(editing)books=books.map(x=>x.id===b.id?item:x);else books.unshift(item);closeModal();save()};
-}
-function detail(id){
- const b=books.find(x=>x.id===id);if(!b)return;
- openModal(`<div class="modalhead"><span class="muted" style="font-size:11px;letter-spacing:1px">BOOK DETAILS</span><button class="close" id="x">×</button></div>
- <div class="detailtop"><div class="cover">${b.cover?`<img src="${esc(b.cover)}" alt="">`:esc((b.title||'К')[0].toUpperCase())}</div><div><h2>${esc(b.title)}</h2><p>${esc(b.author||'Автор не указан')}</p><p style="margin-top:7px;color:var(--accent)">${statusName(b.status)}</p></div></div>
- <label>Прогресс чтения — ${pct(b)}%</label><div class="pagecontrol"><input class="field" id="pagesNow" type="number" min="0" max="${b.total||''}" value="${b.pages||0}"><span class="muted">/ ${b.total||'?'} стр.</span><button class="primary" id="updatePages">OK</button></div>
- <label>Твоя оценка (из 10)</label><select class="field" id="rating"><option value="">Пока без оценки</option>${Array.from({length:10},(_,i)=>`<option value="${i+1}" ${Number(b.rating)===i+1?'selected':''}>${i+1} / 10</option>`).join('')}</select>
- <label>Личный отзыв</label><textarea class="field" id="review" placeholder="Что понравилось? Какие мысли остались?">${esc(b.review||'')}</textarea>
- <label>Заметки и цитаты</label><textarea class="field" id="notes" placeholder="Запиши интересные мысли или цитаты...">${esc(b.notes||'')}</textarea>
- <div class="actions"><button class="secondary" id="edit">Изменить данные</button><button class="primary" id="saveDetail">Сохранить</button></div>
- <div class="actions"><button class="secondary" id="delete" style="color:var(--danger)">Удалить книгу</button></div>`);
- document.getElementById('x').onclick=closeModal;
- document.getElementById('updatePages').onclick=()=>{let p=Math.max(0,Number(document.getElementById('pagesNow').value)||0);b.pages=b.total?Math.min(p,b.total):p;if(b.total&&b.pages>=b.total)b.status='done';else if(b.status==='planned')b.status='reading';save();detail(id)};
- document.getElementById('saveDetail').onclick=()=>{b.rating=document.getElementById('rating').value;b.review=document.getElementById('review').value;b.notes=document.getElementById('notes').value;save();closeModal()};
- document.getElementById('edit').onclick=()=>addBook(b);
- document.getElementById('delete').onclick=()=>{if(confirm('Удалить эту книгу из библиотеки?')){books=books.filter(x=>x.id!==id);save();closeModal()}};
-}
-document.getElementById('addBtn').onclick=()=>addBook();
-document.getElementById('addTop').onclick=()=>addBook();
-document.getElementById('search').addEventListener('input',e=>{query=e.target.value;render()});
-document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>{tab=btn.dataset.tab;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));render()});
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-render();
+const BOOK_KEY='reading-room-books-v1', PREF_KEY='reading-room-preferences-v2';
+let books=read(BOOK_KEY,[]), prefs=read(PREF_KEY,{genres:[],themes:[],moods:[],languages:['Любой'],favourites:''}), activeView='home', libraryStatus='all', recMood='all', catalogCache=[];
+function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
+function write(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const genres=['Классика','Современная проза','Психологический роман','Детектив','Триллер','Фантастика','Фэнтези','Исторический роман','Антиутопия','Философия','Биография','Научпоп','Приключения','Young Adult','Хоррор'];
+const themes=['Психология людей','Моральный выбор','Власть и амбиции','Самопознание','Общество и политика','Тайны и загадки','Отношения','История и культура','Идеи и философия','Рост персонажа'];
+const moods=['Мрачная атмосфера','Интеллектуальная','Напряжённая','Медленная и атмосферная','Эмоциональная','Ироничная','Приключенческая'];
+const languages=['Любой','Русский','Английский','Другой'];
+const picks=[
+{title:'The Secret History',author:'Donna Tartt',year:1992,genre:['Психологический роман','Современная проза'],themes:['Психология людей','Моральный выбор','Тайны и загадки'],mood:['dark','thought'],why:'Интеллектуальная проза, психологическое напряжение и тёмная академическая атмосфера.',cover:5290321},
+{title:'Crime and Punishment',author:'Fyodor Dostoevsky',year:1866,genre:['Классика','Психологический роман'],themes:['Психология людей','Моральный выбор','Идеи и философия'],mood:['thought','dark'],why:'Сложный моральный конфликт и глубокое исследование человеческой психологии.',cover:8231856},
+{title:'The Silent Patient',author:'Alex Michaelides',year:2019,genre:['Детектив','Триллер'],themes:['Психология людей','Тайны и загадки'],mood:['dark'],why:'Психологическая загадка с постепенно раскрывающейся интригой.',cover:9252304},
+{title:'1984',author:'George Orwell',year:1949,genre:['Антиутопия','Классика'],themes:['Общество и политика','Власть и амбиции'],mood:['thought','dark'],why:'Сильная антиутопия о власти, языке и устройстве общества.',cover:153541},
+{title:'The Goldfinch',author:'Donna Tartt',year:2013,genre:['Современная проза'],themes:['Самопознание','Отношения','История и культура'],mood:['emotional','thought'],why:'Большой роман с выразительной атмосферой и сложным взрослением героя.',cover:6798515},
+{title:'And Then There Were None',author:'Agatha Christie',year:1939,genre:['Детектив','Триллер'],themes:['Тайны и загадки','Моральный выбор'],mood:['dark'],why:'Камерный детектив с точной конструкцией загадки.',cover:8264821},
+{title:'The Stranger',author:'Albert Camus',year:1942,genre:['Классика','Философия'],themes:['Идеи и философия','Самопознание','Моральный выбор'],mood:['thought'],why:'Короткий философский роман, который оставляет много пространства для интерпретации.',cover:8231859},
+{title:'The Name of the Rose',author:'Umberto Eco',year:1980,genre:['Детектив','Исторический роман'],themes:['Тайны и загадки','История и культура','Идеи и философия'],mood:['thought','dark'],why:'Историческая загадка, интеллектуальная игра и атмосфера средневекового монастыря.',cover:10521270},
+{title:'Never Let Me Go',author:'Kazuo Ishiguro',year:2005,genre:['Современная проза','Фантастика'],themes:['Моральный выбор','Отношения','Самопознание'],mood:['emotional','thought'],why:'Сдержанная, эмоциональная история с непростыми этическими вопросами.',cover:8231855},
+{title:'The Hobbit',author:'J.R.R. Tolkien',year:1937,genre:['Фэнтези','Приключения'],themes:['Рост персонажа','История и культура'],mood:['adventure'],why:'Классическое путешествие, приключение и постепенное раскрытие характера героя.',cover:6979861},
+{title:'Educated',author:'Tara Westover',year:2018,genre:['Биография','Современная проза'],themes:['Самопознание','Рост персонажа'],mood:['emotional'],why:'Мемуары о самостоятельном мышлении, образовании и поиске собственной идентичности.',cover:8235095},
+{title:'Brave New World',author:'Aldous Huxley',year:1932,genre:['Антиутопия','Классика'],themes:['Общество и политика','Власть и амбиции'],mood:['thought','dark'],why:'Антиутопия, которая провоцирует спор о комфорте, свободе и контроле.',cover:8231857}
+];
+const coverUrl=id=>id?`https://covers.openlibrary.org/b/id/${id}-M.jpg`:'';
+function coverHTML(b,cls='cover'){let src=b.coverUrl||coverUrl(b.cover);return `<div class="${cls}">${src?`<img loading="lazy" src="${esc(src)}" alt="" onerror="this.remove()">`:esc((b.title||'R').slice(0,1).toUpperCase())}</div>`}
+function pct(b){return b.total?Math.min(100,Math.round((Number(b.pages||0)/b.total)*100)):0}
+function statusLabel(s){return ({reading:'Читаю',planned:'В планах',done:'Прочитано'})[s]||'В планах'}
+function saveBooks(){write(BOOK_KEY,books);renderAll()}
+function switchView(v){activeView=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='profile')renderProfile();if(v==='recommend')renderRecommendations();if(v==='library')renderLibrary();window.scrollTo(0,0)}
+document.querySelectorAll('[data-view]').forEach(x=>x.onclick=()=>switchView(x.dataset.view));document.querySelectorAll('[data-goto]').forEach(x=>x.onclick=()=>switchView(x.dataset.goto));
+function renderAll(){document.getElementById('sPages').textContent=books.reduce((n,b)=>n+(Number(b.pages)||0),0).toLocaleString('ru-RU');document.getElementById('sDone').textContent=books.filter(b=>b.status==='done').length;document.getElementById('sReading').textContent=books.filter(b=>b.status==='reading').length;
+let reading=books.filter(b=>b.status==='reading');document.getElementById('continueArea').innerHTML=reading.length?`<div class="section-head"><div><h2>Продолжить чтение</h2><p>Твоя текущая книга</p></div></div><div class="feature" onclick="showBook('${reading[0].id}')"><div><div class="eyebrow">${pct(reading[0])}% ПРОЧИТАНО</div><h3>${esc(reading[0].title)}</h3><p>${esc(reading[0].author||'')} · ${reading[0].pages||0} из ${reading[0].total||'?'} страниц</p><div class="progress" style="margin-top:14px"><i style="width:${pct(reading[0])}%"></i></div></div>${coverHTML(reading[0],'cover')}</div>`:`<div class="feature"><div><div class="eyebrow">A NEW CHAPTER</div><h3>Время выбрать историю.</h3><p>Добавь книгу, которую читаешь сейчас, или найди что-нибудь новое в каталоге.</p><button class="btn gold" style="margin-top:13px" onclick="switchView('discover')">Найти книгу</button></div><div style="font:60px Georgia;color:var(--gold);opacity:.8">❧</div></div>`;
+let recent=[...books].sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,5);document.getElementById('recentGrid').innerHTML=recent.length?recent.map(tileHTML).join(''):'<div class="empty" style="grid-column:1/-1">Твоя библиотека пока пуста. Добавь первую книгу.</div>';
+document.getElementById('homeRecs').innerHTML=rankedPicks().slice(0,3).map(tileHTML).join('');renderLibrary();renderRecommendations()}
+function tileHTML(b){return `<article class="booktile" onclick="showBook('${esc(b.id||'')}')">${coverHTML(b)}<h3>${esc(b.title)}</h3><p>${esc(b.author||'Автор неизвестен')}</p><div class="meta">${b.rating?`★ ${b.rating}/10`:(b.year||'Рекомендация')}</div></article>`}
+function renderLibrary(){let q=(document.getElementById('librarySearch')?.value||'').toLowerCase(),sort=document.getElementById('sortBooks')?.value||'recent';let arr=books.filter(b=>(libraryStatus==='all'||b.status===libraryStatus)&&(`${b.title} ${b.author} ${(b.genres||[]).join(' ')}`.toLowerCase().includes(q)));if(sort==='title')arr.sort((a,b)=>a.title.localeCompare(b.title));if(sort==='rating')arr.sort((a,b)=>(b.rating||0)-(a.rating||0));if(sort==='progress')arr.sort((a,b)=>pct(b)-pct(a));if(sort==='recent')arr.sort((a,b)=>(b.created||0)-(a.created||0));document.getElementById('libraryCount').textContent=`${arr.length} ${arr.length===1?'книга':'книг'}`;document.getElementById('libraryList').innerHTML=arr.length?arr.map(b=>`<article class="bookrow" onclick="showBook('${b.id}')">${coverHTML(b)}<div><h3>${esc(b.title)}</h3><p>${esc(b.author||'Автор неизвестен')} · ${statusLabel(b.status)}</p>${b.status!=='planned'?`<div class="progress"><i style="width:${pct(b)}%"></i></div><div class="smallmuted">${b.pages||0} / ${b.total||'?'} стр. · ${pct(b)}%</div>`:''}</div><div class="rating">${b.rating?'★ '+b.rating+'/10':''}</div></article>`).join(''):'<div class="empty">Ничего не найдено. Измени фильтр или добавь книгу.</div>'}
+document.getElementById('librarySearch').oninput=renderLibrary;document.getElementById('sortBooks').onchange=renderLibrary;document.querySelectorAll('[data-status]').forEach(x=>x.onclick=()=>{libraryStatus=x.dataset.status;document.querySelectorAll('[data-status]').forEach(y=>y.classList.toggle('active',y===x));renderLibrary()});
+function modal(content){document.getElementById('modal').innerHTML=content;document.getElementById('modalBack').style.display='flex'}function closeModal(){document.getElementById('modalBack').style.display='none'}document.getElementById('modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()};
+function addBook(b=null){let edit=!!b;modal(`<div class="modalhead"><h2>${edit?'Редактировать':'Добавить книгу'}</h2><button class="close" onclick="closeModal()">×</button></div><form id="bookForm">
+<label>Название *</label><input class="field" name="title" required value="${esc(b?.title||'')}" placeholder="Название книги">
+<label>Автор</label><input class="field" name="author" value="${esc(b?.author||'')}" placeholder="Автор">
+<div class="row2"><div><label>Всего страниц</label><input class="field" name="total" type="number" min="1" value="${b?.total||''}"></div><div><label>Прочитано</label><input class="field" name="pages" type="number" min="0" value="${b?.pages||0}"></div></div>
+<label>Жанры (через запятую)</label><input class="field" name="genres" value="${esc((b?.genres||[]).join(', '))}" placeholder="Классика, детектив…">
+<label>Статус</label><select class="field" name="status"><option value="planned" ${b?.status==='planned'?'selected':''}>В планах</option><option value="reading" ${b?.status==='reading'?'selected':''}>Читаю</option><option value="done" ${b?.status==='done'?'selected':''}>Прочитано</option></select>
+<label>Ссылка на обложку (необязательно)</label><input class="field" name="coverUrl" value="${esc(b?.coverUrl||'')}" placeholder="https://…">
+<div class="modal-actions"><button class="btn gold" type="submit">${edit?'Сохранить':'Добавить в библиотеку'}</button></div></form>`);
+document.getElementById('bookForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),total=Number(f.get('total'))||0,pages=Number(f.get('pages'))||0;let item={...b,id:b?.id||crypto.randomUUID(),title:f.get('title').trim(),author:f.get('author').trim(),total,pages:total?Math.min(total,pages):pages,genres:f.get('genres').split(',').map(x=>x.trim()).filter(Boolean),status:f.get('status'),coverUrl:f.get('coverUrl').trim(),created:b?.created||Date.now(),rating:b?.rating||'',review:b?.review||'',notes:b?.notes||'',history:b?.history||[]};if(total&&pages>=total&&item.status==='reading')item.status='done';if(edit)books=books.map(x=>x.id===b.id?item:x);else books.unshift(item);closeModal();saveBooks()}}
+function showBook(id){let b=books.find(x=>x.id===id);if(!b)return;modal(`<div class="modalhead"><div class="eyebrow">BOOK DETAILS</div><button class="close" onclick="closeModal()">×</button></div><div class="detailhead">${coverHTML(b,'cover detailcover')}<div><h2>${esc(b.title)}</h2><p>${esc(b.author||'Автор неизвестен')}</p><div class="eyebrow">${statusLabel(b.status)} ${b.rating?' · ★ '+b.rating+'/10':''}</div></div></div>
+<label>Прогресс — ${pct(b)}%</label><div class="row2"><input class="field" id="pageInput" type="number" min="0" value="${b.pages||0}" placeholder="Прочитано страниц"><button class="btn gold" id="updateProgress">Обновить</button></div><div class="smallmuted">Всего страниц: ${b.total||'не указано'}</div>
+<label>Оценка из 10</label><select class="field" id="bookRating"><option value="">Без оценки</option>${Array.from({length:10},(_,i)=>`<option value="${i+1}" ${Number(b.rating)===i+1?'selected':''}>${i+1} / 10</option>`).join('')}</select>
+<label>Личная рецензия</label><textarea class="field" id="bookReview" placeholder="Что думаешь о книге?">${esc(b.review||'')}</textarea><label>Заметки и цитаты</label><textarea class="field" id="bookNotes" placeholder="Мысли, цитаты, страницы…">${esc(b.notes||'')}</textarea>
+<div class="modal-actions"><button class="btn" id="editBook">Изменить книгу</button><button class="btn gold" id="saveBookDetail">Сохранить</button></div><div class="modal-actions"><button class="btn ghost" style="color:var(--red)" id="deleteBook">Удалить книгу</button></div>`);
+document.getElementById('updateProgress').onclick=()=>{let old=Number(b.pages)||0,p=Math.max(0,Number(document.getElementById('pageInput').value)||0);b.pages=b.total?Math.min(b.total,p):p;if(b.pages!==old)b.history=[...(b.history||[]),{date:new Date().toISOString().slice(0,10),from:old,to:b.pages}];if(b.total&&b.pages>=b.total)b.status='done';else if(b.status==='planned')b.status='reading';saveBooks();showBook(id)};
+document.getElementById('saveBookDetail').onclick=()=>{b.rating=document.getElementById('bookRating').value;b.review=document.getElementById('bookReview').value;b.notes=document.getElementById('bookNotes').value;saveBooks();closeModal()};
+document.getElementById('editBook').onclick=()=>addBook(b);document.getElementById('deleteBook').onclick=()=>{if(confirm('Удалить книгу?')){books=books.filter(x=>x.id!==id);closeModal();saveBooks()}}}
+document.getElementById('addQuick').onclick=()=>addBook();document.getElementById('addLibrary').onclick=()=>addBook();document.getElementById('profileQuick').onclick=()=>switchView('profile');
+async function searchCatalog(){let q=document.getElementById('catalogQuery').value.trim();if(!q)return;let box=document.getElementById('catalogResults');box.innerHTML='<div class="empty" style="grid-column:1/-1">Ищем в каталоге…</div>';try{let r=await fetch('https://openlibrary.org/search.json?q='+encodeURIComponent(q)+'&limit=18&fields=key,title,author_name,first_publish_year,cover_i,number_of_pages_median,subject');if(!r.ok)throw Error();let data=await r.json();catalogCache=data.docs||[];box.innerHTML=catalogCache.length?catalogCache.map((b,i)=>`<article class="booktile" data-catalog="${i}">${b.cover_i?`<div class="cover"><img loading="lazy" src="https://covers.openlibrary.org/b/id/${b.cover_i}-M.jpg" alt=""></div>`:`<div class="cover">${esc((b.title||'?')[0])}</div>`}<h3>${esc(b.title)}</h3><p>${esc((b.author_name||[]).slice(0,2).join(', '))}</p><div class="meta">${b.first_publish_year||'Год неизвестен'}</div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">Ничего не найдено. Попробуй другое написание.</div>';box.querySelectorAll('[data-catalog]').forEach(el=>el.onclick=()=>addCatalog(Number(el.dataset.catalog)))}catch(e){box.innerHTML='<div class="empty" style="grid-column:1/-1">Не удалось подключиться к каталогу. Проверь интернет и попробуй снова.</div>'}}
+function addCatalog(i){let b=catalogCache[i];if(!b)return;let item={id:crypto.randomUUID(),title:b.title||'Без названия',author:(b.author_name||[]).slice(0,3).join(', '),total:b.number_of_pages_median||0,pages:0,status:'planned',cover:b.cover_i||null,coverUrl:'',genres:(b.subject||[]).slice(0,4),created:Date.now(),rating:'',review:'',notes:'',history:[]};if(books.some(x=>x.title.toLowerCase()===item.title.toLowerCase()&&x.author===item.author)){alert('Эта книга уже есть в библиотеке.');return}books.unshift(item);saveBooks();switchView('library')}
+document.getElementById('catalogGo').onclick=searchCatalog;document.getElementById('catalogQuery').addEventListener('keydown',e=>{if(e.key==='Enter')searchCatalog()});
+function rankPicks(){let rated=books.filter(b=>Number(b.rating)>=8);let likedGenres=[...prefs.genres];rated.forEach(b=>(b.genres||[]).forEach(g=>{if(!likedGenres.includes(g))likedGenres.push(g)}));let likedAuthors=(prefs.favourites||'').toLowerCase();return picks.map(p=>{let score=0;p.genre.forEach(g=>{if(likedGenres.includes(g))score+=3});p.themes.forEach(t=>{if(prefs.themes.includes(t))score+=2});p.mood.forEach(m=>{let map={thought:'Интеллектуальная',dark:'Мрачная атмосфера',emotional:'Эмоциональная',adventure:'Приключенческая'};if(prefs.moods.includes(map[m]))score+=2});if(likedAuthors.includes(p.author.toLowerCase()))score+=3;if(rated.some(b=>b.author?.toLowerCase()===p.author.toLowerCase()))score+=4;return {...p,score,coverUrl:coverUrl(p.cover),id:'pick-'+p.title}}).filter(p=>recMood==='all'||p.mood.includes(recMood)).sort((a,b)=>b.score-a.score)}
+function rankedPicks(){return rankPicks()}
+function renderRecommendations(){let chosen=rankedPicks();let n=prefs.genres.length+prefs.themes.length+prefs.moods.length;document.getElementById('recommendIntro').innerHTML=n?`<h3>Подборка настроена под тебя</h3><p>Учитываем ${prefs.genres.length} жанров, ${prefs.themes.length} тем и ${prefs.moods.length} атмосферных предпочтений${books.some(b=>b.rating)?', а также твои оценки книг':''}.</p>`:`<h3>Пока узнаём твой вкус</h3><p>Отметь любимые жанры и темы в разделе «Мой вкус». Пока показываем разнообразную подборку, которую можно будет уточнить.</p><button class="btn gold" onclick="switchView('profile')">Настроить профиль</button>`;document.getElementById('recommendGrid').innerHTML=chosen.map(p=>`<article class="booktile" onclick="showPick('${esc(p.title)}')">${coverHTML(p)}<h3>${esc(p.title)}</h3><p>${esc(p.author)}</p><div class="meta">${p.score?`Совпадение: ${Math.min(98,55+p.score*5)}%`:'Редакционная подборка'}</div></article>`).join('')}
+function showPick(title){let p=picks.find(x=>x.title===title);if(!p)return;modal(`<div class="modalhead"><div class="eyebrow">BOOK RECOMMENDATION</div><button class="close" onclick="closeModal()">×</button></div><div class="detailhead">${coverHTML({...p,coverUrl:coverUrl(p.cover)},'cover detailcover')}<div><h2>${esc(p.title)}</h2><p>${esc(p.author)} · ${p.year}</p><div class="eyebrow">${p.genre.join(' · ')}</div></div></div><p style="color:var(--muted);line-height:1.65;font-size:13px">${esc(p.why)}</p><div class="modal-actions"><button class="btn gold" id="savePick">Добавить в планы</button></div>`);document.getElementById('savePick').onclick=()=>{if(!books.some(b=>b.title===p.title)){books.unshift({id:crypto.randomUUID(),title:p.title,author:p.author,total:0,pages:0,status:'planned',cover:p.cover,created:Date.now(),rating:'',review:'',notes:'',genres:p.genre,history:[]});saveBooks()}closeModal();switchView('library')}}
+function renderProfile(){makeTags('genreTags',genres,'genres');makeTags('themeTags',themes,'themes');makeTags('moodTags',moods,'moods');makeTags('languageTags',languages,'languages');document.getElementById('favourites').value=prefs.favourites||''}
+function makeTags(id,items,key){let el=document.getElementById(id);el.innerHTML=items.map(x=>`<button class="tag ${prefs[key].includes(x)?'selected':''}" data-key="${key}" data-value="${esc(x)}">${esc(x)}</button>`).join('');el.querySelectorAll('.tag').forEach(b=>b.onclick=()=>{let arr=prefs[key];if(key==='languages'&&b.dataset.value==='Любой'){prefs[key]=['Любой']}else{if(key==='languages')prefs[key]=arr.filter(x=>x!=='Любой');prefs[key].includes(b.dataset.value)?prefs[key]=prefs[key].filter(x=>x!==b.dataset.value):prefs[key].push(b.dataset.value)}renderProfile()})}
+document.getElementById('saveProfile').onclick=()=>{prefs.favourites=document.getElementById('favourites').value;write(PREF_KEY,prefs);renderRecommendations();renderAll();alert('Предпочтения сохранены. Подборка обновлена.');switchView('recommend')};
+document.querySelectorAll('[data-mood]').forEach(x=>x.onclick=()=>{recMood=x.dataset.mood;document.querySelectorAll('[data-mood]').forEach(y=>y.classList.toggle('active',y===x));renderRecommendations()});
+renderProfile();renderAll();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
